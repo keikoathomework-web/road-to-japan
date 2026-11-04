@@ -93,7 +93,7 @@
   function showLevelUpToast(level) {
     const badge = { 1:'🌱', 2:'⚔️', 3:'🔥', 4:'🏆', 5:'👑', 6:'💎', 7:'🌟', 8:'🚀', 9:'🦋', 10:'🎌' };
     const icon  = badge[Math.min(level, 10)] || '⭐';
-    const msg   = ${icon} Level Up! You reached Level !;
+    const msg   = `${icon} Level Up! You reached Level ${level}!`;
 
     // Try to use an existing toast element on the page, or create a floating one
     let toast = document.getElementById('rtjLevelToast');

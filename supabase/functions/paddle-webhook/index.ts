@@ -82,6 +82,23 @@ async function resolveUserId(data: any): Promise<string | null> {
       .from('profiles').select('id').eq('paddle_customer_id', custId).maybeSingle();
     if (row?.id) return row.id;
   }
+
+  // 3. Last resort: look up the Paddle customer's email and match profiles.email.
+  //    Needs the optional PADDLE_API_KEY secret (Paddle → Developer Tools → Authentication).
+  const apiKey = Deno.env.get('PADDLE_API_KEY');
+  if (custId && apiKey) {
+    const res = await fetch(`https://api.paddle.com/customers/${custId}`, {
+      headers: { Authorization: `Bearer ${apiKey}` },
+    });
+    if (res.ok) {
+      const email = (await res.json())?.data?.email;
+      if (email) {
+        const { data: row } = await supabase
+          .from('profiles').select('id').ilike('email', email).maybeSingle();
+        if (row?.id) return row.id;
+      }
+    }
+  }
   return null;
 }
 
