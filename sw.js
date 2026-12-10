@@ -1,5 +1,5 @@
 // Road to Japan — Service Worker v1.0
-const CACHE = 'rtj-v1';
+const CACHE = 'rtj-v2';
 const CORE = [
   '/road-to-japan/',
   '/road-to-japan/index.html',

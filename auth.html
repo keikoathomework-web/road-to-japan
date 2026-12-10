@@ -454,7 +454,15 @@ html, body {
 }
 </style>
 <script src="gojuon-widget.js"></script>
-<script>if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(()=>{});}</script></head>
+<script>if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(()=>{});}</script><!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-SSK05YE77M"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-SSK05YE77M');
+</script>
+</head>
 <body>
 <!-- WebView detection banner -->
 <div class="webview-banner" id="webviewBanner">
