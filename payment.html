@@ -369,6 +369,10 @@ button { font-family: 'Nunito', sans-serif; cursor: pointer; }
 
         <div id="error-msg" class="error-msg"></div>
 
+        <div id="premium-soon-note" style="margin-bottom:14px;padding:12px 14px;border-radius:14px;background:rgba(255,215,0,0.08);border:1px solid rgba(255,215,0,0.25);font-size:0.82rem;line-height:1.5;color:var(--white)">
+          🌸 <strong>Premium is opening soon.</strong> We are finishing the remaining lessons. Payments are paused for now — keep learning with the free lessons!
+        </div>
+
         <button class="pay-btn" id="pay-btn" onclick="openPaddleCheckout()">
           <div class="pay-btn-shine"></div>
           <span id="pay-btn-text">🔒 START PREMIUM — $9.99 / month</span>
@@ -501,6 +505,10 @@ const PADDLE_PRICES = {
   annual:  'pri_01kxcsxay61313ydmab4sf5pff',  // Annual  $79/yr
 };
 
+// Premium checkout is paused until the lessons for months 8-12 are ready and
+// the billing backend is running again. Set to true to re-open checkout.
+const PAYMENTS_ENABLED = false;
+
 let currentPlan = 'premium';
 
 const PLANS = {
@@ -540,7 +548,8 @@ function updateOrderTotal() {
     savingsLine.style.display = 'none';
   }
   document.getElementById('orderTotal').textContent = `$${p.price.toFixed(2)}`;
-  document.getElementById('pay-btn-text').textContent = p.btnText;
+  document.getElementById('pay-btn-text').textContent =
+    (PAYMENTS_ENABLED || currentPlan === 'free') ? p.btnText : '🌸 PREMIUM OPENS SOON';
 }
 
 // ── PADDLE INIT ──
@@ -570,6 +579,11 @@ function initPaddle() {
 async function openPaddleCheckout() {
   if (currentPlan === 'free') {
     window.location.href = 'home.html';
+    return;
+  }
+
+  if (!PAYMENTS_ENABLED) {
+    showError('Premium is opening soon. The free lessons are available now — thank you for your patience!');
     return;
   }
 
